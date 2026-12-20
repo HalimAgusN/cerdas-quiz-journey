@@ -30,7 +30,7 @@ function useSettle(setError: (message: string | null) => void): (pending: AuthOu
   };
 }
 
-// Login, Daftar and the separate admin login for signed-out visitors. All open
+// Login and Daftar for signed-out visitors. Both open
 // the hosted pages, where password sign-in and "lupa password" live.
 export function SignInButtons(): ReactElement {
   const [error, setError] = useState<string | null>(null);
@@ -60,18 +60,6 @@ export function SignInButtons(): ReactElement {
           Daftar
         </Button>
       </div>
-      <Button
-        type="button"
-        variant="link"
-        className="text-muted-foreground"
-        onClick={() => {
-          settle(
-            lovable.auth.signIn({ callbackURL: "/admin", errorCallbackURL: "/", locale: LOCALE }),
-          );
-        }}
-      >
-        Login sebagai Admin
-      </Button>
       {error !== null && (
         <p role="alert" className="text-sm text-destructive">
           {error}
