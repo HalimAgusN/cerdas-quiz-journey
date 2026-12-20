@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Sign-in is Lovable Auth (hosted pages); never call `supabase.auth`. Why: it returns no user here.
+- Signed-in pages live under `src/routes/_authenticated/` and read data in the browser with the Cloud client and `useQuery` gated on the session; RLS enforces access. Why: one access rule set, no duplicated server checks.
+- Answer keys live in `question_answers` (admin-only) and grading happens in the `submit_quiz` database function. Why: students must never receive the key or write their own score.
+- Admin role comes only from `user_roles`, granted through the `invitations` table in the sign-in hook. Why: no self-promotion path.
