@@ -23,6 +23,11 @@ export function questionCount(quiz: Quiz): number {
   return quiz.questions[0]?.count ?? 0;
 }
 
+// Rule: a quiz never runs shorter than 1 minute per question.
+export function quizMinutes(durationMinutes: number, questionTotal: number): number {
+  return Math.max(durationMinutes, questionTotal);
+}
+
 export function formatDate(value: string): string {
   return new Date(value).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" });
 }

@@ -10,6 +10,7 @@ import { lovable } from "@/integrations/lovable-client";
 import { supabase } from "@/integrations/supabase/client";
 import {
   formatTime,
+  quizMinutes,
   OPTION_KEYS,
   questionsQuery,
   quizzesQuery,
@@ -43,6 +44,7 @@ function QuizPage() {
   const questions = useQuery({ ...questionsQuery(quizId), enabled });
   const quiz = quizzes.data?.find((q) => q.id === quizId);
   const list = questions.data ?? [];
+  const minutes = quizMinutes(quiz?.duration_minutes ?? 0, list.length);
 
   const [phase, setPhase] = useState<"intro" | "run" | "done">("intro");
   const [index, setIndex] = useState(0);
@@ -96,8 +98,8 @@ function QuizPage() {
     setTimeUp(false);
     setOutcome(null);
     submit.reset();
-    setLeft(quiz.duration_minutes * 60);
-    setDeadline(Date.now() + quiz.duration_minutes * 60 * 1000);
+    setLeft(minutes * 60);
+    setDeadline(Date.now() + minutes * 60 * 1000);
     setPhase("run");
   };
 
@@ -117,7 +119,7 @@ function QuizPage() {
           <div className="rounded-2xl border bg-card p-6 text-center">
             <h1 className="text-2xl font-bold">{quiz.title}</h1>
             <p className="mt-2 text-muted-foreground">
-              {list.length} soal pilihan ganda · waktu {quiz.duration_minutes} menit
+              {list.length} soal pilihan ganda · waktu {minutes} menit
             </p>
             {list.length === 0 ? (
               <p className="mt-4 text-sm text-muted-foreground">Kuis ini belum memiliki soal.</p>

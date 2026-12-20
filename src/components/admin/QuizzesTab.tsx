@@ -25,6 +25,7 @@ import { supabase } from "@/integrations/supabase/client";
 import {
   OPTION_KEYS,
   questionCount,
+  quizMinutes,
   questionsQuery,
   unwrap,
   type OptionKey,
@@ -66,7 +67,7 @@ export function QuizzesTab({ subjects, quizzes }: { subjects: Subject[]; quizzes
               <p className="text-xs font-medium text-primary">{subjectName(q.subject_id)}</p>
               <p className="truncate font-semibold">{q.title}</p>
               <p className="text-sm text-muted-foreground">
-                {questionCount(q)} soal · {q.duration_minutes} menit
+                {questionCount(q)} soal · {quizMinutes(q.duration_minutes, questionCount(q))} menit
               </p>
             </div>
             <div className="mt-3 flex items-center justify-between gap-2">
@@ -157,6 +158,9 @@ export function QuizzesTab({ subjects, quizzes }: { subjects: Subject[]; quizzes
                   value={draft.duration}
                   onChange={(e) => setDraft({ ...draft, duration: e.target.value })}
                 />
+                <p className="text-xs text-muted-foreground">
+                  Minimal 1 menit per soal. Jika lebih pendek, waktu otomatis mengikuti jumlah soal.
+                </p>
               </div>
               <DialogFooter>
                 <Button type="submit" disabled={save.isPending || !valid}>

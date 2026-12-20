@@ -20,6 +20,7 @@ import {
   myResultsQuery,
   profileQuery,
   questionCount,
+  quizMinutes,
   quizzesQuery,
   subjectsQuery,
 } from "@/lib/queries";
@@ -153,7 +154,7 @@ function Dashboard() {
                     <p className="text-xs font-medium text-primary">{subjectName(q.subject_id)}</p>
                     <p className="truncate font-semibold">{q.title}</p>
                     <p className="text-sm text-muted-foreground">
-                      {questionCount(q)} soal · {q.duration_minutes} menit
+                      {questionCount(q)} soal · {quizMinutes(q.duration_minutes, questionCount(q))} menit
                     </p>
                   </div>
                   <Button asChild size="sm" className="shrink-0">

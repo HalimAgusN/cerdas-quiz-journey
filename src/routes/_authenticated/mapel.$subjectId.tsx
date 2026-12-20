@@ -5,7 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import { PageShell, QueryState, StateMessage } from "@/components/AppHeader";
 import { Button } from "@/components/ui/button";
 import { lovable } from "@/integrations/lovable-client";
-import { materialsQuery, questionCount, quizzesQuery, subjectsQuery } from "@/lib/queries";
+import { materialsQuery, questionCount, quizMinutes, quizzesQuery, subjectsQuery } from "@/lib/queries";
 
 export const Route = createFileRoute("/_authenticated/mapel/$subjectId")({
   head: () => ({
@@ -83,7 +83,7 @@ function SubjectPage() {
                     <div className="min-w-0">
                       <p className="truncate font-semibold">{q.title}</p>
                       <p className="text-sm text-muted-foreground">
-                        {questionCount(q)} soal · {q.duration_minutes} menit
+                        {questionCount(q)} soal · {quizMinutes(q.duration_minutes, questionCount(q))} menit
                       </p>
                     </div>
                     <Button asChild size="sm" className="shrink-0">
